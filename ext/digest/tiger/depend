@@ -1,4 +1,2 @@
 tiger.o: tiger.c tiger.h
-tiger_init.o: tiger.h \
-  $(hdrdir)/digest.h $(hdrdir)/ruby.h \
-  $(topdir)/config.h $(hdrdir)/defines.h $(hdrdir)/intern.h
+tiger_init.o: tiger_init.c tiger.h

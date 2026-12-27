@@ -6,14 +6,10 @@
 
 ************************************************/
 
-#ifdef HAVE_RUBY_DIGEST_H
 #include "ruby/digest.h"
-#else
-#include "digest.h"
-#endif
 #include "tiger.h"
 
-static rb_digest_metadata_t tiger = {
+static const rb_digest_metadata_t tiger = {
     RUBY_DIGEST_API_VERSION,
     TIGER_DIGEST_LENGTH,
     TIGER_BLOCK_LENGTH,
@@ -24,7 +20,7 @@ static rb_digest_metadata_t tiger = {
 };
 
 void
-Init_tiger()
+Init_tiger(void)
 {
     VALUE mDigest, cDigest_Base, cDigest_Tiger;
 
@@ -35,6 +31,5 @@ Init_tiger()
 
     cDigest_Tiger = rb_define_class_under(mDigest, "Tiger", cDigest_Base);
 
-    rb_ivar_set(cDigest_Tiger, rb_intern("metadata"),
-      Data_Wrap_Struct(rb_cObject, 0, 0, &tiger));
+    rb_ivar_set(cDigest_Tiger, rb_id_metadata(), rb_digest_make_metadata(&tiger));
 }

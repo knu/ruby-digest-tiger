@@ -13,7 +13,7 @@ More information about Tiger:
 
 ## Requirements
 
-- Ruby 2.2 or later
+- Ruby 3.3 or later
 
 ## Usage
 

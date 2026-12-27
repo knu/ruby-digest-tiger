@@ -19,14 +19,14 @@ The size of a Tiger hash value is 192 bits.
   spec.executables   = spec.files.grep(%r{^bin/}) { |f| File.basename(f) }
   spec.test_files    = spec.files.grep(%r{^(test|spec|features)/})
   spec.extensions    = ["ext/digest/tiger/extconf.rb"]
-  spec.required_ruby_version = "~> 2.2"
+  spec.required_ruby_version = ">= 3.3"
 
   spec.extra_rdoc_files = [
     "LICENSE",
     "README.md"
   ]
 
-  spec.add_development_dependency "bundler", "~> 1.3"
+  spec.add_development_dependency "bundler", ">= 2"
   spec.add_development_dependency "rake"
   spec.add_development_dependency "rake-compiler"
   spec.add_development_dependency "test-unit"
